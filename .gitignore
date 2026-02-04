@@ -1,0 +1,15 @@
+# Terraform
+**/.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+crash.*.log
+
+# Terraform variable files (optional - contains values)
+# terraform.tfvars
+
+# Keys
+*.pem
+
+# OS junk
+.DS_Store

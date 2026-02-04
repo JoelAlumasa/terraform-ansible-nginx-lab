@@ -1,0 +1,22 @@
+[0m[1mtls_private_key.ssh_key: Refreshing state... [id=8615ad26f4517da7885989b39991ed777803f60e][0m
+[0m[1mlocal_file.private_key: Refreshing state... [id=8139d0de52eae1cb2eaea2bd4e873943f2c04c98][0m
+[0m[1maws_key_pair.generated: Refreshing state... [id=tontine-key][0m
+[0m[1mdata.aws_ami.amzn2: Reading...[0m[0m
+[0m[1maws_security_group.web_sg: Refreshing state... [id=sg-0a8fe35b3c629694b][0m
+[0m[1mdata.aws_ami.amzn2: Read complete after 1s [id=ami-0fb0c2e454e295726][0m
+[0m[1maws_instance.web: Refreshing state... [id=i-0d071fe9aacc95683][0m
+
+[0m[1m[32mNo changes.[0m[1m Your infrastructure matches the configuration.[0m
+
+[0mTerraform has compared your real infrastructure against your configuration
+and found no differences, so no changes are needed.
+[0m[1m[32m
+Apply complete! Resources: 0 added, 0 changed, 0 destroyed.[0m
+[0m[1m[32m
+Outputs:
+
+[0mkey_name = "tontine-key"
+private_key_path = "./tontine-key.pem"
+public_dns = "ec2-3-248-207-48.eu-west-1.compute.amazonaws.com"
+public_ip = "3.248.207.48"
+ssh_user = "ec2-user"

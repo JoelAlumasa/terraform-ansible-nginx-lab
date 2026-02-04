@@ -1,0 +1,36 @@
+- name: Configure Nginx web server (Amazon Linux 2)
+  hosts: web
+  become: yes
+
+  tasks:
+    - name: Install nginx via amazon-linux-extras
+      command: amazon-linux-extras install -y nginx1
+      args:
+        creates: /usr/sbin/nginx
+
+    - name: Enable and start nginx
+      service:
+        name: nginx
+        state: started
+        enabled: yes
+
+    - name: Deploy web app (index.html)
+      copy:
+        dest: /usr/share/nginx/html/index.html
+        content: |
+          <html>
+            <head><title>Terraform + Ansible</title></head>
+            <body style="font-family: Arial, sans-serif;">
+              <h1>✅ Deployed Successfully</h1>
+              <p>This Nginx web server was configured using <b>Ansible</b>.</p>
+              <p>Provisioned with <b>Terraform</b>.</p>
+              <p><b>Host:</b> {{ inventory_hostname }}</p>
+            </body>
+          </html>
+      notify: Restart nginx
+
+  handlers:
+    - name: Restart nginx
+      service:
+        name: nginx
+        state: restarted
